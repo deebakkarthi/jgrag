@@ -8,15 +8,16 @@ import bs4
 PROGNAME = os.path.basename(sys.argv[0])
 
 
-def extract_main(soup: bs4.BeautifulSoup):
+def extract_main(html: str):
     """
     Return only the main-header and the main-content
     """
+    soup = bs4.BeautifulSoup(html, "html.parser")
     main_header = soup.find_all("div", id="main-header")
     main_content = soup.find_all("div", id="main-content")
     # These should always be singleton lists
     # But for the sake of completeness we're gonna iterate
-    return "".join([str(s) for s in main_header+main_content])
+    return "".join([str(s) for s in main_header + main_content])
 
 
 def main():
@@ -39,9 +40,8 @@ def main():
 
     with open(args.FILE, "r") as f:
         html = f.read()
-        soup = bs4.BeautifulSoup(html, "html.parser")
         with open(args.output, "w") as of:
-            of.write(extract_main(soup))
+            of.write(extract_main(html))
     return
 
 
