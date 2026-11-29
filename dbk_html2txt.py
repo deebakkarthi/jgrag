@@ -8,6 +8,22 @@ import html2text
 PROGNAME = os.path.basename(sys.argv[0])
 
 
+def dbk_html2text(html: str) -> str:
+    text_maker = html2text.HTML2Text()
+    text_maker.ignore_emphasis = True
+    text_maker.ignore_images = True
+    text_maker.ignore_links = True
+    # Don't bother with markdown, it is ass anyway. Just output in HTML
+    text_maker.bypass_tables = True
+    # Removes the HTML tags so that you end up with just the text
+    # which is what we want
+    text_maker.ignore_tables = True
+    # Output ``` before and after <pre> blocks
+    text_maker.backquote_code_style = True
+
+    return text_maker.handle(html)
+
+
 def main():
     parser = argparse.ArgumentParser()
     _ = parser.add_argument(
@@ -29,19 +45,7 @@ def main():
     with open(args.FILE, "r") as f:
         html = f.read()
         with open(args.output, "w") as of:
-            text_maker = html2text.HTML2Text()
-            text_maker.ignore_emphasis = True
-            text_maker.ignore_images = True
-            text_maker.ignore_links = True
-            # Don't bother with markdown it is ass anyway. Just output in
-            # HTML
-            text_maker.bypass_tables = True
-            # Removes the HTML tags so that you end up with just the text
-            # which is what we want
-            text_maker.ignore_tables = True
-            # Output ``` before and after <pre> blocks
-            text_maker.backquote_code_style = True
-            _ = of.write(text_maker.handle(html))
+            _ = of.write(dbk_html2text(html))
     return
 
 
