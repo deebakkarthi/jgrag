@@ -76,5 +76,6 @@ def main():
         with open(args.output, "w") as of:
             _ = of.write(preprocess(txt))
 
+
 if __name__ == "__main__":
     main()
